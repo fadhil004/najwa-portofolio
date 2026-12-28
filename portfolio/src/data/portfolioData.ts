@@ -54,6 +54,18 @@ export interface CaseStudy {
   outcomes: string[];
   tools: string[];
   interactiveType: InteractiveWidgetType;
+  artifacts?: LightboxItem[];
+  artifactBadge?: string;
+}
+
+export interface SarimaModelItem {
+  id: string;
+  label: string;
+  drugName: string;
+  modelSpec: string;
+  mape: string;
+  src: string;
+  caption: string;
 }
 
 export interface LightboxItem {
@@ -305,6 +317,16 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tools: ['Figma', 'UML Modeling', 'System Analysis', 'Product Requirements', 'Project Coordination'],
     interactiveType: 'sdlc-stepper',
+    artifactBadge: 'Blueprint',
+    artifacts: [
+      {
+        src: '/media/case-studies/ayako-ecommerce-poster.png',
+        title: 'Ayako Ethnic Bag — E-Commerce Blueprint',
+        subtitle: 'Summary, 12 customer + 9 admin features, design system, and Laravel MVC + MySQL architecture',
+        tag: 'System Blueprint',
+        date: 'July – Dec 2025',
+      },
+    ],
   },
   {
     id: 'sarima-forecasting',
@@ -344,6 +366,60 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     tools: ['Python', 'Data Processing', 'System & Data Analysis', 'SARIMA Time-Series', 'Looker Studio'],
     interactiveType: 'sarima-pipeline',
+    artifactBadge: '3 charts',
+    artifacts: [
+      {
+        src: '/media/case-studies/sarima-parasetamol.png',
+        title: 'Parasetamol Tablet 500 mg — SARIMA Forecast',
+        subtitle: 'SARIMA(0,1,2)(1,1,1,12) · MAPE 27.43% · Historical (Jan 2023–Jun 2025), test set & 6-month projection',
+        tag: 'Obat 1',
+        date: 'Jan – Jun 2026',
+      },
+      {
+        src: '/media/case-studies/sarima-ttd.png',
+        title: 'Tablet Tambah Darah Kombinasi — SARIMA Forecast',
+        subtitle: 'SARIMA(1,1,2)(0,1,1,12) · MAPE 29.14% · Historical, test validation & 95% confidence interval',
+        tag: 'Obat 2',
+        date: 'Jan – Jun 2026',
+      },
+      {
+        src: '/media/case-studies/sarima-amoksisilin.png',
+        title: 'Amoksisilin Kapsul 500 mg — SARIMA Forecast',
+        subtitle: 'SARIMA(0,1,2)(1,1,1,12) · MAPE 26.45% · Historical, test validation & 6-month demand projection',
+        tag: 'Obat 3',
+        date: 'Jan – Jun 2026',
+      },
+    ],
+  },
+];
+
+export const SARIMA_MODELS: SarimaModelItem[] = [
+  {
+    id: 'parasetamol',
+    label: 'Parasetamol 500 mg',
+    drugName: 'Obat 1: Parasetamol Tablet 500 mg',
+    modelSpec: 'SARIMA(0,1,2)(1,1,1,12)',
+    mape: '27.43%',
+    src: '/media/case-studies/sarima-parasetamol.png',
+    caption: 'Historical usage (Jan 2023–Jun 2025), test prediction (Jul–Dec 2025), and 6-month projection with 95% confidence interval.',
+  },
+  {
+    id: 'ttd',
+    label: 'Tablet Tambah Darah',
+    drugName: 'Obat 2: Tablet Tambah Darah Kombinasi',
+    modelSpec: 'SARIMA(1,1,2)(0,1,1,12)',
+    mape: '29.14%',
+    src: '/media/case-studies/sarima-ttd.png',
+    caption: 'Captures seasonal maternal/clinic demand shifts to guide steady monthly safety stock ordering.',
+  },
+  {
+    id: 'amoksisilin',
+    label: 'Amoksisilin 500 mg',
+    drugName: 'Obat 3: Amoksisilin Kapsul 500 mg',
+    modelSpec: 'SARIMA(0,1,2)(1,1,1,12)',
+    mape: '26.45%',
+    src: '/media/case-studies/sarima-amoksisilin.png',
+    caption: 'Lowest test MAPE among the three priority medicines, informing clinic antibiotic procurement budgets.',
   },
 ];
 
@@ -506,13 +582,6 @@ export const ORGANIZATIONAL_EXPERIENCE: TimelineEntry[] = [
         title: 'TANJAK Try Out Akbar · GenBI UNRI',
         subtitle: 'On-stage team photo for Bank Indonesia & GenBI education flagship event',
         tag: 'GenBI UNRI',
-        date: '2024 – 2025',
-      },
-      {
-        src: '/media/photos/content-creation-showcase.jpg',
-        title: 'Social Media & Content Portfolio',
-        subtitle: 'Selected Instagram, reels & brand storytelling work across communities and SMEs',
-        tag: 'Content Creation',
         date: '2024 – 2025',
       },
     ],

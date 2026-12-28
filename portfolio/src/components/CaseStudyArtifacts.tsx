@@ -1,7 +1,27 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Activity, Check, GitBranch, LayoutTemplate, Target } from 'lucide-react';
-import type { InteractiveWidgetType } from '../data/portfolioData';
+import { Activity, Check, GitBranch, LayoutTemplate, Maximize2, Target } from 'lucide-react';
+import {
+  SARIMA_MODELS,
+  type InteractiveWidgetType,
+  type LightboxItem,
+} from '../data/portfolioData';
+
+const AYAKO_POSTER_ITEM: LightboxItem = {
+  src: '/media/case-studies/ayako-ecommerce-poster.png',
+  title: 'Ayako Ethnic Bag — E-Commerce Blueprint',
+  subtitle: 'Summary, 12 customer + 9 admin features, design system, and Laravel MVC + MySQL architecture',
+  tag: 'System Blueprint',
+  date: 'July – Dec 2025',
+};
+
+const SARIMA_LIGHTBOX_ITEMS: LightboxItem[] = SARIMA_MODELS.map((m, i) => ({
+  src: m.src,
+  title: m.drugName,
+  subtitle: `${m.modelSpec} · MAPE ${m.mape} — ${m.caption}`,
+  tag: `Obat ${i + 1}`,
+  date: 'Jan – Jun 2026',
+}));
 
 /* 1. Welcome Page — 2027 Optimization Strategy Wireframe */
 function StrategyPreviewWidget() {
@@ -263,8 +283,12 @@ function ChannelLensWidget() {
   );
 }
 
-/* 3. Ayako Ethnic Bag — Waterfall SDLC Stepper */
-function SdlcStepperWidget() {
+/* 3. Ayako Ethnic Bag — Waterfall SDLC Stepper + Real Blueprint */
+function SdlcStepperWidget({
+  onOpenLightbox,
+}: {
+  onOpenLightbox: (items: LightboxItem[], index: number) => void;
+}) {
   const [stepIndex, setStepIndex] = useState(0);
 
   const stages = [
@@ -354,13 +378,57 @@ function SdlcStepperWidget() {
           ))}
         </ul>
       </motion.div>
+
+      {/* Real Project Blueprint & Design System */}
+      <div className="space-y-2.5 border-t border-[#E4D8CE] pt-4">
+        <div className="flex items-center justify-between">
+          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#85757C]">
+            Project Blueprint · System Scope &amp; Laravel MVC
+          </p>
+          <span className="font-mono text-[10px] text-[#8C2D4A]">
+            Tap to enlarge
+          </span>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onOpenLightbox([AYAKO_POSTER_ITEM], 0)}
+          className="paper-card paper-card-hover group relative block w-full overflow-hidden rounded-md p-2 text-left"
+        >
+          <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#F1E9E2]">
+            <img
+              src={AYAKO_POSTER_ITEM.src}
+              alt={AYAKO_POSTER_ITEM.title}
+              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <span className="pointer-events-none absolute top-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-sm border border-[#E4D8CE] bg-[#FAF6F2]/92 text-[#1E1619] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+              <Maximize2 className="h-3.5 w-3.5" />
+            </span>
+          </div>
+          <div className="mt-2.5 flex items-center justify-between gap-2 px-1 text-xs">
+            <span className="font-medium text-[#1E1619] group-hover:text-[#8C2D4A]">
+              Inspect full poster (12 customer + 9 admin features, design system, MVC)
+            </span>
+            <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.1em] text-[#85757C]">
+              Fullscreen
+            </span>
+          </div>
+        </button>
+      </div>
     </div>
   );
 }
 
-/* 4. SARIMA Forecasting — 5-Stage Pipeline */
-function SarimaPipelineWidget() {
+/* 4. SARIMA Forecasting — Real Thesis Plots + 5-Stage Pipeline */
+function SarimaPipelineWidget({
+  onOpenLightbox,
+}: {
+  onOpenLightbox: (items: LightboxItem[], index: number) => void;
+}) {
+  const [modelIdx, setModelIdx] = useState(0);
   const [step, setStep] = useState(0);
+
+  const activeModel = SARIMA_MODELS[modelIdx];
 
   const pipeline = [
     {
@@ -390,86 +458,122 @@ function SarimaPipelineWidget() {
       <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#E4D8CE] pb-3">
         <div>
           <h4 className="font-serif text-2xl text-[#1E1619]">
-            SARIMA Forecasting Pipeline
+            Thesis Forecast Plots &amp; Pipeline
           </h4>
           <p className="mt-0.5 text-xs text-[#54474C]">
-            Click through each stage of the undergraduate thesis workflow.
+            Real Python SARIMA outputs across three priority medicines (Jan 2023–Jun 2026).
           </p>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#85757C]">
-          Illustrative Fit
+        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#8C2D4A]">
+          Actual Thesis Charts
         </span>
       </div>
 
+      {/* Real Model Switcher */}
       <div className="flex flex-wrap gap-2">
-        {pipeline.map((p, idx) => {
-          const active = step === idx;
+        {SARIMA_MODELS.map((model, idx) => {
+          const active = idx === modelIdx;
           return (
             <button
-              key={p.name}
+              key={model.id}
               type="button"
-              onClick={() => setStep(idx)}
-              className={`rounded-md border px-3 py-1.5 font-mono text-[11px] transition-colors ${
+              onClick={() => setModelIdx(idx)}
+              className={`rounded-md border px-3 py-1.5 text-xs font-medium transition-colors ${
                 active
                   ? 'border-[#8C2D4A] bg-[#8C2D4A] text-[#FAF6F2]'
                   : 'border-[#E4D8CE] bg-white text-[#54474C] hover:border-[#C6A9A0] hover:text-[#1E1619]'
               }`}
             >
-              0{idx + 1} {p.name}
+              {model.label}
             </button>
           );
         })}
       </div>
 
-      <div className="rounded-md border border-[#E4D8CE] bg-white p-5">
-        <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-[#1E1619]">
-          <Activity className="h-4 w-4 text-[#8C2D4A]" />
-          <span>Stage 0{step + 1}: {pipeline[step].name}</span>
+      {/* Actual Matplotlib Forecast Chart */}
+      <div className="paper-card rounded-md p-2.5">
+        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 px-1">
+          <span className="font-mono text-[10.5px] font-medium text-[#1E1619]">
+            {activeModel.modelSpec}
+          </span>
+          <span className="rounded-sm bg-[#F3E2E4] px-2 py-0.5 font-mono text-[10px] font-medium text-[#8C2D4A]">
+            MAPE {activeModel.mape}
+          </span>
         </div>
-        <p className="mb-4 text-sm leading-relaxed text-[#54474C]">
-          {pipeline[step].detail}
-        </p>
 
-        <div className="rounded-sm border border-[#E4D8CE] bg-[#FAF6F2] p-3.5">
-          <svg viewBox="0 0 360 88" className="h-24 w-full overflow-visible">
-            <line x1="0" y1="74" x2="360" y2="74" stroke="#E4D8CE" strokeWidth="1" />
-            <path
-              d="M0 62 L35 28 L70 66 L105 32 L140 58 L175 18 L210 60 L245 34"
-              fill="none"
-              stroke="#C9B7BE"
-              strokeWidth="1.8"
-              strokeDasharray="4 4"
-            />
-            <motion.path
-              d="M0 54 C45 40, 85 44, 130 40 C175 36, 215 32, 260 36 C295 39, 328 24, 360 20"
-              fill="none"
-              stroke="#8C2D4A"
-              strokeWidth="2.4"
-              strokeLinecap="round"
-              initial={{ pathLength: 0 }}
-              animate={{ pathLength: (step + 1) / pipeline.length }}
-              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            />
-          </svg>
-          <div className="mt-1 flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.1em] text-[#85757C]">
-            <span>Historical Demand (Dashed)</span>
-            <span>SARIMA Fit (Solid)</span>
+        <button
+          type="button"
+          onClick={() => onOpenLightbox(SARIMA_LIGHTBOX_ITEMS, modelIdx)}
+          className="group relative block w-full overflow-hidden rounded-sm border border-[#E4D8CE] bg-white focus:outline-none focus:ring-2 focus:ring-[#8C2D4A]/40"
+          aria-label={`Inspect ${activeModel.drugName} forecast chart fullscreen`}
+        >
+          <img
+            src={activeModel.src}
+            alt={activeModel.drugName}
+            className="h-auto w-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+          />
+          <span className="pointer-events-none absolute top-2 right-2 inline-flex items-center gap-1 rounded-sm border border-[#E4D8CE] bg-[#FAF6F2]/95 px-2 py-1 font-mono text-[9.5px] uppercase tracking-[0.08em] text-[#1E1619] opacity-0 shadow-sm transition-opacity group-hover:opacity-100">
+            <Maximize2 className="h-3 w-3" />
+            Zoom
+          </span>
+        </button>
+
+        <p className="mt-2 px-1 text-[11.5px] leading-relaxed text-[#54474C]">
+          {activeModel.caption}
+        </p>
+      </div>
+
+      {/* 5-Stage Pipeline Steps */}
+      <div className="space-y-3 border-t border-[#E4D8CE] pt-4">
+        <div className="flex flex-wrap gap-1.5">
+          {pipeline.map((p, idx) => {
+            const active = step === idx;
+            return (
+              <button
+                key={p.name}
+                type="button"
+                onClick={() => setStep(idx)}
+                className={`rounded-sm border px-2.5 py-1 font-mono text-[10.5px] transition-colors ${
+                  active
+                    ? 'border-[#8C2D4A] bg-[#F3E2E4]/70 text-[#1E1619]'
+                    : 'border-[#E4D8CE] bg-white text-[#54474C] hover:border-[#C6A9A0]'
+                }`}
+              >
+                0{idx + 1} {p.name}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="rounded-md border border-[#E4D8CE] bg-white px-4 py-3">
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#1E1619]">
+            <Activity className="h-3.5 w-3.5 text-[#8C2D4A]" />
+            <span>Stage 0{step + 1}: {pipeline[step].name}</span>
           </div>
+          <p className="mt-1 text-xs leading-relaxed text-[#54474C]">
+            {pipeline[step].detail}
+          </p>
         </div>
       </div>
     </div>
   );
 }
 
-export function CaseStudyInteractiveArtifact({ type }: { type: InteractiveWidgetType }) {
+export function CaseStudyInteractiveArtifact({
+  type,
+  onOpenLightbox,
+}: {
+  type: InteractiveWidgetType;
+  onOpenLightbox: (items: LightboxItem[], index: number) => void;
+}) {
   switch (type) {
     case 'strategy-preview':
       return <StrategyPreviewWidget />;
     case 'channel-lens':
       return <ChannelLensWidget />;
     case 'sdlc-stepper':
-      return <SdlcStepperWidget />;
+      return <SdlcStepperWidget onOpenLightbox={onOpenLightbox} />;
     case 'sarima-pipeline':
-      return <SarimaPipelineWidget />;
+      return <SarimaPipelineWidget onOpenLightbox={onOpenLightbox} />;
   }
 }

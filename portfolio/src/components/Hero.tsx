@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
-import { ArrowDownRight, Download, FileText } from 'lucide-react';
+import { track } from '@vercel/analytics';
+import { ArrowDownRight, Download, ExternalLink, FileText } from 'lucide-react';
 import { PROFILE, type LightboxItem } from '../data/portfolioData';
 
 interface HeroProps {
@@ -79,14 +80,28 @@ export function Hero({ onOpenFeaturedPrd, onOpenLightbox }: HeroProps) {
               <span>Open Featured PRD</span>
             </button>
 
-            <a
-              href={PROFILE.cvPath}
-              download="Najwa-Sabila-Satari-CV.pdf"
-              className="inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] font-medium text-[#54474C] underline decoration-[#C6A9A0] underline-offset-4 transition-colors hover:text-[#8C2D4A] hover:decoration-[#8C2D4A]"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Download CV</span>
-            </a>
+            <div className="inline-flex items-center gap-3 px-1">
+              <a
+                href={PROFILE.cvPath}
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => track('cv_view', { location: 'hero' })}
+                className="inline-flex items-center gap-1.5 py-2 text-[13px] font-medium text-[#54474C] underline decoration-[#C6A9A0] underline-offset-4 transition-colors hover:text-[#8C2D4A] hover:decoration-[#8C2D4A]"
+              >
+                <ExternalLink className="h-3.5 w-3.5" />
+                <span>View CV</span>
+              </a>
+              <span className="text-[#D6CBC4]" aria-hidden="true">·</span>
+              <a
+                href={PROFILE.cvPath}
+                download="Najwa-Sabila-Satari-CV.pdf"
+                onClick={() => track('cv_download', { location: 'hero' })}
+                className="inline-flex items-center gap-1.5 py-2 text-[13px] font-medium text-[#54474C] underline decoration-[#C6A9A0] underline-offset-4 transition-colors hover:text-[#8C2D4A] hover:decoration-[#8C2D4A]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                <span>Download</span>
+              </a>
+            </div>
           </div>
 
           {/* Crisp factual ledger */}
@@ -145,7 +160,7 @@ export function Hero({ onOpenFeaturedPrd, onOpenLightbox }: HeroProps) {
             </div>
           </div>
 
-          {/* Tucked static Polaroid ID pass (physical paper accent) */}
+          {/* Tucked static Polaroid ID pass (physical paper accent on desktop) */}
           <button
             type="button"
             onClick={() => onOpenLightbox(HERO_PHOTOS, 1)}
@@ -162,6 +177,31 @@ export function Hero({ onOpenFeaturedPrd, onOpenLightbox }: HeroProps) {
             <p className="mt-1.5 text-center font-mono text-[9px] uppercase tracking-[0.1em] text-[#54474C] group-hover:text-[#8C2D4A]">
               APM Pass
             </p>
+          </button>
+
+          {/* Compact mobile-only APM Pass strip */}
+          <button
+            type="button"
+            onClick={() => onOpenLightbox(HERO_PHOTOS, 1)}
+            className="paper-card mt-3 flex w-full items-center gap-3 rounded-sm p-2 text-left sm:hidden"
+            aria-label="Inspect Detikcom Associate Product Manager ID badge"
+          >
+            <div className="h-12 w-10 shrink-0 overflow-hidden bg-[#F1E9E2]">
+              <img
+                src={HERO_PHOTOS[1].src}
+                alt="Detikcom APM ID pass"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <div className="min-w-0 flex-1">
+              <p className="text-xs font-semibold text-[#1E1619]">
+                Detikcom APM Pass
+              </p>
+              <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[#85757C]">
+                Tap to inspect
+              </p>
+            </div>
+            <ExternalLink className="mr-1 h-3.5 w-3.5 shrink-0 text-[#85757C]" />
           </button>
         </motion.div>
       </div>

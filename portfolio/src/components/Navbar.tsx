@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
+import { track } from '@vercel/analytics';
 import { Download, Menu, X } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
@@ -89,6 +90,7 @@ export function Navbar() {
           <a
             href={PROFILE.cvPath}
             download="Najwa-Sabila-Satari-CV.pdf"
+            onClick={() => track('cv_download', { location: 'navbar' })}
             className="btn-claret inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-xs font-medium tracking-wide"
           >
             <Download className="h-3.5 w-3.5" />

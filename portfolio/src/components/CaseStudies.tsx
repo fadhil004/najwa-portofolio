@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, X } from 'lucide-react';
+import { ArrowUpRight, Check, Link2, X } from 'lucide-react';
 import {
   CASE_STUDIES,
   type CaseStudy,
   type CaseStudyCategory,
+  type LightboxItem,
 } from '../data/portfolioData';
 import { CaseStudyInteractiveArtifact } from './CaseStudyArtifacts';
 
@@ -18,6 +19,8 @@ const CATEGORIES: CaseStudyCategory[] = [
 interface CaseStudiesProps {
   selectedStudy: CaseStudy | null;
   onSelectStudy: (study: CaseStudy | null) => void;
+  onOpenLightbox: (items: LightboxItem[], index: number) => void;
+  isLightboxOpen: boolean;
 }
 
 type DrawerTab = 'brief' | 'artifact' | 'outcomes';
@@ -25,11 +28,32 @@ type DrawerTab = 'brief' | 'artifact' | 'outcomes';
 function CaseStudyDrawer({
   study,
   onClose,
+  onOpenLightbox,
+  isLightboxOpen,
 }: {
   study: CaseStudy;
   onClose: () => void;
+  onOpenLightbox: (items: LightboxItem[], index: number) => void;
+  isLightboxOpen: boolean;
 }) {
   const [tab, setTab] = useState<DrawerTab>('brief');
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const handleCopyLink = async () => {
+    const shareUrl = `${window.location.origin}/?case=${study.id}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+    } catch {
+      const textarea = document.createElement('textarea');
+      textarea.value = shareUrl;
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand('copy');
+      document.body.removeChild(textarea);
+    }
+    setCopiedLink(true);
+    setTimeout(() => setCopiedLink(false), 2000);
+  };
 
   useEffect(() => {
     setTab('brief');
@@ -37,7 +61,7 @@ function CaseStudyDrawer({
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape' && !isLightboxOpen) onClose();
     };
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -46,7 +70,7 @@ function CaseStudyDrawer({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [onClose]);
+  }, [onClose, isLightboxOpen]);
 
   return (
     <motion.div
@@ -85,14 +109,34 @@ function CaseStudyDrawer({
             </p>
           </div>
 
-          <button
-            type="button"
-            onClick={onClose}
-            aria-label="Close case study drawer"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E4D8CE] bg-white text-[#1E1619] transition-colors hover:border-[#8C2D4A] hover:text-[#8C2D4A]"
-          >
-            <X className="h-4 w-4" />
-          </button>
+          <div className="flex shrink-0 items-center gap-2">
+            <button
+              type="button"
+              onClick={handleCopyLink}
+              className="btn-outline-ink inline-flex h-9 items-center gap-1.5 rounded-md px-3 text-xs font-medium"
+              aria-label="Copy direct link to this case study"
+            >
+              {copiedLink ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-[#2E5D50]" />
+                  <span className="hidden sm:inline">Copied</span>
+                </>
+              ) : (
+                <>
+                  <Link2 className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Copy link</span>
+                </>
+              )}
+            </button>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close case study drawer"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-[#E4D8CE] bg-white text-[#1E1619] transition-colors hover:border-[#8C2D4A] hover:text-[#8C2D4A]"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          </div>
         </div>
 
         {/* Metrics ledger */}
@@ -183,6 +227,41 @@ function CaseStudyDrawer({
                     ))}
                   </ul>
                 </div>
+
+                {study.artifacts && study.artifacts.length > 0 && (
+                  <div className="border-t border-[#E4D8CE] pt-5">
+                    <div className="mb-3 flex items-center justify-between">
+                      <h4 className="font-serif text-xl text-[#1E1619]">
+                        Visual Proof
+                      </h4>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#85757C]">
+                        Click to enlarge
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-3">
+                      {study.artifacts.map((art, idx) => (
+                        <button
+                          key={art.src}
+                          type="button"
+                          onClick={() => onOpenLightbox(study.artifacts!, idx)}
+                          className="paper-card paper-card-hover group w-40 rounded-sm p-1.5 text-left"
+                        >
+                          <div className="aspect-[16/10] w-full overflow-hidden bg-[#F1E9E2]">
+                            <img
+                              src={art.src}
+                              alt={art.title}
+                              loading="lazy"
+                              className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+                            />
+                          </div>
+                          <p className="mt-1.5 truncate px-0.5 font-mono text-[9.5px] text-[#54474C] group-hover:text-[#8C2D4A]">
+                            {art.tag ?? art.title}
+                          </p>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </motion.div>
             )}
 
@@ -194,7 +273,10 @@ function CaseStudyDrawer({
                 exit={{ opacity: 0, y: -6 }}
                 transition={{ duration: 0.18 }}
               >
-                <CaseStudyInteractiveArtifact type={study.interactiveType} />
+                <CaseStudyInteractiveArtifact
+                  type={study.interactiveType}
+                  onOpenLightbox={onOpenLightbox}
+                />
               </motion.div>
             )}
 
@@ -264,7 +346,12 @@ function CaseStudyDrawer({
   );
 }
 
-export function CaseStudies({ selectedStudy, onSelectStudy }: CaseStudiesProps) {
+export function CaseStudies({
+  selectedStudy,
+  onSelectStudy,
+  onOpenLightbox,
+  isLightboxOpen,
+}: CaseStudiesProps) {
   const [filter, setFilter] = useState<CaseStudyCategory>('All');
 
   const filtered =
@@ -423,9 +510,14 @@ export function CaseStudies({ selectedStudy, onSelectStudy }: CaseStudiesProps) 
                 className="paper-card paper-card-hover group flex h-full flex-col justify-between rounded-lg p-6 text-left"
               >
                 <div>
-                  <div className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.12em] text-[#85757C]">
-                    <span>{study.tag}</span>
-                    <span>{study.number}</span>
+                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#85757C]">
+                    <span className="truncate">{study.tag}</span>
+                    <span className="flex shrink-0 items-center gap-2">
+                      {study.artifactBadge && (
+                        <span className="text-[#8C2D4A]">{study.artifactBadge}</span>
+                      )}
+                      <span>{study.number}</span>
+                    </span>
                   </div>
 
                   <h3 className="mt-4 font-serif text-[26px] leading-snug text-[#1E1619] transition-colors group-hover:text-[#8C2D4A]">
@@ -472,6 +564,8 @@ export function CaseStudies({ selectedStudy, onSelectStudy }: CaseStudiesProps) 
           <CaseStudyDrawer
             study={selectedStudy}
             onClose={() => onSelectStudy(null)}
+            onOpenLightbox={onOpenLightbox}
+            isLightboxOpen={isLightboxOpen}
           />
         )}
       </AnimatePresence>

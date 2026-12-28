@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
+import { track } from '@vercel/analytics';
 import { ArrowUpRight, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   ACHIEVEMENTS,
@@ -270,7 +271,10 @@ export function AchievementsSection({ onOpenLightbox }: AchievementsSectionProps
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.24 }}
-                  onClick={() => onOpenLightbox(vaultAsLightbox, idx)}
+                  onClick={() => {
+                    track('certificate_view', { title: cert.title });
+                    onOpenLightbox(vaultAsLightbox, idx);
+                  }}
                   className="paper-card paper-card-hover group flex flex-col overflow-hidden rounded-md text-left"
                 >
                   <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden border-b border-[#E4D8CE] bg-[#F1E9E2]">

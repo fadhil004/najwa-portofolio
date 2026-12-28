@@ -1,10 +1,12 @@
 import { useState, type FormEvent } from 'react';
+import { track } from '@vercel/analytics';
 import {
   ArrowUp,
   ArrowUpRight,
   Check,
   Copy,
   Download,
+  ExternalLink,
   Send,
 } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
@@ -21,6 +23,7 @@ export function ContactSection() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied(true);
+      track('copy_email');
       setTimeout(() => setCopied(false), 2200);
     } catch {
       const textarea = document.createElement('textarea');
@@ -30,6 +33,7 @@ export function ContactSection() {
       document.execCommand('copy');
       document.body.removeChild(textarea);
       setCopied(true);
+      track('copy_email');
       setTimeout(() => setCopied(false), 2200);
     }
   };
@@ -129,21 +133,38 @@ export function ContactSection() {
                 <ArrowUpRight className="h-4 w-4 text-[#85757C] transition-colors group-hover:text-[#8C2D4A]" />
               </a>
 
-              <a
-                href={PROFILE.cvPath}
-                download="Najwa-Sabila-Satari-CV.pdf"
-                className="group flex items-center justify-between gap-4 py-4"
-              >
+              <div className="flex items-center justify-between gap-4 py-4">
                 <div>
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#85757C]">
                     Curriculum Vitae
                   </p>
-                  <p className="mt-0.5 text-sm font-medium text-[#1E1619] group-hover:text-[#8C2D4A]">
+                  <p className="mt-0.5 text-sm font-medium text-[#1E1619]">
                     Najwa-Sabila-Satari-CV.pdf
                   </p>
                 </div>
-                <Download className="h-4 w-4 text-[#85757C] transition-colors group-hover:text-[#8C2D4A]" />
-              </a>
+                <div className="flex shrink-0 items-center gap-3 font-mono text-[10.5px] uppercase tracking-[0.1em]">
+                  <a
+                    href={PROFILE.cvPath}
+                    target="_blank"
+                    rel="noreferrer"
+                    onClick={() => track('cv_view', { location: 'contact' })}
+                    className="inline-flex items-center gap-1 text-[#54474C] transition-colors hover:text-[#8C2D4A]"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5" />
+                    <span>View</span>
+                  </a>
+                  <span className="text-[#D6CBC4]" aria-hidden="true">·</span>
+                  <a
+                    href={PROFILE.cvPath}
+                    download="Najwa-Sabila-Satari-CV.pdf"
+                    onClick={() => track('cv_download', { location: 'contact' })}
+                    className="inline-flex items-center gap-1 text-[#8C2D4A] transition-colors hover:text-[#72223B]"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    <span>Save</span>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
 
