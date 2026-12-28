@@ -1,0 +1,170 @@
+import { motion } from 'framer-motion';
+import { ArrowDownRight, Download, FileText } from 'lucide-react';
+import { PROFILE, type LightboxItem } from '../data/portfolioData';
+
+interface HeroProps {
+  onOpenFeaturedPrd: () => void;
+  onOpenLightbox: (items: LightboxItem[], index: number) => void;
+}
+
+const HERO_PHOTOS: LightboxItem[] = [
+  {
+    src: '/media/photos/najwa-detikcom-portrait.jpg',
+    title: 'Najwa Sabila Satari — Detikcom',
+    subtitle: 'Associate Product Manager · Maganghub Kemnaker Batch 2, Jakarta',
+    tag: 'Portrait',
+    date: '2026',
+  },
+  {
+    src: '/media/photos/najwa-detikcom-badge.jpg',
+    title: 'Associate Product Manager Pass',
+    subtitle: 'Transmedia / Detikcom · Maganghub Kemnaker Batch 2',
+    tag: 'ID Pass',
+    date: 'Sept 2026',
+  },
+];
+
+export function Hero({ onOpenFeaturedPrd, onOpenLightbox }: HeroProps) {
+  return (
+    <section
+      id="about"
+      className="px-4 pt-12 pb-16 sm:px-6 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
+    >
+      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        {/* Left editorial column */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="lg:col-span-7"
+        >
+          <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#85757C]">
+            {PROFILE.role} · {PROFILE.location}
+          </p>
+
+          <h1 className="mt-4 font-serif text-[52px] leading-[0.98] font-normal tracking-[-0.015em] text-[#1E1619] sm:text-7xl lg:text-[82px]">
+            Najwa Sabila
+            <br />
+            Satari
+          </h1>
+
+          <p className="mt-4 font-serif text-2xl italic leading-snug text-[#8C2D4A] sm:text-[30px]">
+            Product analytics, PRDs, and digital growth at Detikcom.
+          </p>
+
+          <p className="mt-6 max-w-xl text-[15px] leading-[1.78] text-[#54474C] sm:text-base">
+            I graduated in Computer Science from Universitas Riau with a 3.95 GPA.
+            Today I work on Welcome Page optimization (47.6M+ page views) and
+            Rekomendit affiliate analysis (581K+ clicks), turning performance data
+            and business goals into structured PRDs, user flows, and Figma
+            wireframes for Engineering, Data, and AI teams.
+          </p>
+
+          {/* Actions */}
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a
+              href="#case-studies"
+              className="btn-claret inline-flex items-center gap-2 rounded-md px-5 py-3 text-[13px] font-medium"
+            >
+              <span>Read Case Studies</span>
+              <ArrowDownRight className="h-4 w-4" />
+            </a>
+
+            <button
+              type="button"
+              onClick={onOpenFeaturedPrd}
+              className="btn-outline-ink inline-flex items-center gap-2 rounded-md px-5 py-3 text-[13px] font-medium"
+            >
+              <FileText className="h-4 w-4" />
+              <span>Open Featured PRD</span>
+            </button>
+
+            <a
+              href={PROFILE.cvPath}
+              download="Najwa-Sabila-Satari-CV.pdf"
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 text-[13px] font-medium text-[#54474C] underline decoration-[#C6A9A0] underline-offset-4 transition-colors hover:text-[#8C2D4A] hover:decoration-[#8C2D4A]"
+            >
+              <Download className="h-3.5 w-3.5" />
+              <span>Download CV</span>
+            </a>
+          </div>
+
+          {/* Crisp factual ledger */}
+          <dl className="mt-12 grid max-w-xl grid-cols-1 gap-4 border-t border-[#E4D8CE] pt-6 sm:grid-cols-3 sm:gap-6">
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#85757C]">
+                Current Role
+              </dt>
+              <dd className="mt-1 text-[13px] font-medium text-[#1E1619]">
+                Detikcom (Maganghub)
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#85757C]">
+                Education
+              </dt>
+              <dd className="mt-1 text-[13px] font-medium text-[#1E1619]">
+                B.S. Computer Science, 3.95
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#85757C]">
+                Focus
+              </dt>
+              <dd className="mt-1 text-[13px] font-medium text-[#1E1619]">
+                Analytics · PRDs · AI &amp; Data
+              </dd>
+            </div>
+          </dl>
+        </motion.div>
+
+        {/* Right matted gallery portrait */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          className="relative mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none"
+        >
+          <div className="paper-card rounded-sm p-3 pb-4">
+            <button
+              type="button"
+              onClick={() => onOpenLightbox(HERO_PHOTOS, 0)}
+              className="group relative block aspect-[4/5] w-full overflow-hidden bg-[#F1E9E2] focus:outline-none focus:ring-2 focus:ring-[#8C2D4A]/40"
+              aria-label="Open full portrait of Najwa Sabila Satari at Detikcom"
+            >
+              <img
+                src={HERO_PHOTOS[0].src}
+                alt="Najwa Sabila Satari at Detikcom HQ, Jakarta"
+                className="h-full w-full object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+            </button>
+
+            <div className="mt-3 flex items-center justify-between px-1 font-mono text-[10.5px] text-[#85757C]">
+              <span>Detikcom HQ, Jakarta — 2026</span>
+              <span className="uppercase tracking-[0.12em]">Fig. 01</span>
+            </div>
+          </div>
+
+          {/* Tucked static Polaroid ID pass (physical paper accent) */}
+          <button
+            type="button"
+            onClick={() => onOpenLightbox(HERO_PHOTOS, 1)}
+            className="paper-card group absolute -bottom-6 -left-5 hidden w-28 rotate-[-3deg] rounded-sm p-1.5 pb-2.5 text-left transition-transform duration-300 hover:rotate-0 hover:scale-105 sm:block lg:-left-10"
+            aria-label="Inspect Detikcom Associate Product Manager ID badge"
+          >
+            <div className="aspect-[3/4] w-full overflow-hidden bg-[#F1E9E2]">
+              <img
+                src={HERO_PHOTOS[1].src}
+                alt="Detikcom APM ID pass"
+                className="h-full w-full object-cover object-center"
+              />
+            </div>
+            <p className="mt-1.5 text-center font-mono text-[9px] uppercase tracking-[0.1em] text-[#54474C] group-hover:text-[#8C2D4A]">
+              APM Pass
+            </p>
+          </button>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
