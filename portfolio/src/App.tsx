@@ -67,7 +67,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FAF6F2] text-[#1E1619]">
       <Navbar />
-      <main>
+      <main className="pt-[66px]">
         <Hero onOpenLightbox={handleOpenLightbox} />
         <ImpactMetrics />
         <CaseStudies

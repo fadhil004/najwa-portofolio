@@ -2,6 +2,11 @@ import { motion } from 'framer-motion';
 import { track } from '@vercel/analytics';
 import { ArrowDownRight, Download, ExternalLink } from 'lucide-react';
 import { PROFILE, type LightboxItem } from '../data/portfolioData';
+import {
+  HeroBackgroundDoodles,
+  PeekingDeskCat,
+  WashiTape,
+} from './HeroPlayfulAccents';
 
 interface HeroProps {
   onOpenLightbox: (items: LightboxItem[], index: number) => void;
@@ -28,9 +33,11 @@ export function Hero({ onOpenLightbox }: HeroProps) {
   return (
     <section
       id="about"
-      className="px-4 pt-12 pb-16 sm:px-6 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
+      className="relative overflow-x-clip px-4 pt-12 pb-16 sm:px-6 md:pt-16 md:pb-20 lg:pt-20 lg:pb-24"
     >
-      <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-14">
+      <HeroBackgroundDoodles />
+
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-12 lg:gap-14">
         {/* Left editorial column */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -49,7 +56,26 @@ export function Hero({ onOpenLightbox }: HeroProps) {
           </h1>
 
           <p className="mt-4 font-serif text-2xl italic leading-snug text-[#8C2D4A] sm:text-[30px]">
-            Product analytics, PRDs, and digital growth at Detikcom.
+            Product analytics, PRDs, and digital growth at{' '}
+            <span className="relative inline-block whitespace-nowrap">
+              Detikcom.
+              <svg
+                viewBox="0 0 130 12"
+                fill="none"
+                aria-hidden="true"
+                className="pointer-events-none absolute -bottom-1 left-0 h-2.5 w-full overflow-visible"
+              >
+                <motion.path
+                  d="M2 8 C32 3, 78 2, 128 6"
+                  stroke="#D49DA9"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 0.9, delay: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                />
+              </svg>
+            </span>
           </p>
 
           <p className="mt-6 max-w-xl text-[15px] leading-[1.78] text-[#54474C] sm:text-base">
@@ -128,9 +154,12 @@ export function Hero({ onOpenLightbox }: HeroProps) {
           initial={{ opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="relative mx-auto w-full max-w-[400px] lg:col-span-5 lg:max-w-none"
+          className="relative mx-auto mt-6 w-full max-w-[400px] lg:col-span-5 lg:mt-0 lg:max-w-none"
         >
-          <div className="paper-card rounded-sm p-3 pb-4">
+          <div className="paper-card relative rounded-sm p-3 pb-4">
+            <WashiTape />
+            <PeekingDeskCat />
+
             <button
               type="button"
               onClick={() => onOpenLightbox(HERO_PHOTOS, 0)}

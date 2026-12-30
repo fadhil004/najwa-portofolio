@@ -930,7 +930,7 @@ export const CERTIFICATE_VAULT: CertificateVaultItem[] = [
     title: 'Youth Forest Guardian (CIG-Pro)',
     issuer: 'Ministry of Environment & Forestry · IYALO',
     date: 'Oct 2024',
-    category: 'Competitions',
+    category: 'Leadership',
     orientation: 'landscape',
     src: '/media/certificates/iyalo-climate.jpg',
   },

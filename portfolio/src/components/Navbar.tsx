@@ -47,14 +47,14 @@ export function Navbar() {
   }, []);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E4D8CE] bg-[#FAF6F2]/92 backdrop-blur-md">
+    <header className="fixed top-0 right-0 left-0 z-40 border-b border-[#E4D8CE] bg-[#FAF6F2]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Wordmark */}
         <a
           href="#about"
           className="font-serif text-2xl tracking-tight text-[#1E1619] transition-colors hover:text-[#8C2D4A]"
         >
-          Najwa Sabila
+          Najwa Sabila S
         </a>
 
         {/* Desktop nav */}
