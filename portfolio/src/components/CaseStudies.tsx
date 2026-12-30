@@ -1,6 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Check, Link2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Link2, X } from 'lucide-react';
 import {
   CASE_STUDIES,
   type CaseStudy,
@@ -25,19 +25,86 @@ interface CaseStudiesProps {
 
 type DrawerTab = 'brief' | 'artifact' | 'outcomes';
 
+function CaseStudyVisualPlate({ study }: { study: CaseStudy }) {
+  if (study.id === 'ayako-ecommerce') {
+    return (
+      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-[#E4D8CE] bg-[#F1E9E2]">
+        <img
+          src="/media/case-studies/ayako-ecommerce-poster.png"
+          alt="Ayako Ethnic Bag blueprint preview"
+          loading="lazy"
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+    );
+  }
+
+  if (study.id === 'sarima-forecasting') {
+    return (
+      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden border-b border-[#E4D8CE] bg-white p-2.5">
+        <img
+          src="/media/case-studies/sarima-parasetamol.png"
+          alt="SARIMA Parasetamol forecast chart preview"
+          loading="lazy"
+          className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex aspect-[16/9] w-full shrink-0 flex-col justify-between border-b border-[#E4D8CE] bg-[#F3ECE5]/80 p-4">
+      <div className="flex items-center justify-between font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#54474C]">
+        <span>Multi-Channel Audit</span>
+        <span className="text-[#2E5D50]">XXX K+ Clicks</span>
+      </div>
+      <div className="space-y-2">
+        {[
+          { label: 'Core Channels', width: '90%' },
+          { label: 'Partner Media', width: '68%' },
+          { label: 'Direct Touchpoints', width: '52%' },
+        ].map((bar) => (
+          <div key={bar.label} className="space-y-1">
+            <span className="block font-mono text-[9px] text-[#85757C]">
+              {bar.label}
+            </span>
+            <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E3DAD2]">
+              <div
+                className="h-full rounded-full bg-[#2E5D50]"
+                style={{ width: bar.width }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+      <span className="font-mono text-[9px] uppercase tracking-[0.1em] text-[#85757C]">
+        10-Month Scope · Jan–Oct 2026
+      </span>
+    </div>
+  );
+}
+
 function CaseStudyDrawer({
   study,
   onClose,
+  onSelectStudy,
   onOpenLightbox,
   isLightboxOpen,
 }: {
   study: CaseStudy;
   onClose: () => void;
+  onSelectStudy: (study: CaseStudy) => void;
   onOpenLightbox: (items: LightboxItem[], index: number) => void;
   isLightboxOpen: boolean;
 }) {
   const [tab, setTab] = useState<DrawerTab>('brief');
   const [copiedLink, setCopiedLink] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+
+  const currentIdx = CASE_STUDIES.findIndex((c) => c.id === study.id);
+  const prevStudy =
+    CASE_STUDIES[(currentIdx - 1 + CASE_STUDIES.length) % CASE_STUDIES.length];
+  const nextStudy = CASE_STUDIES[(currentIdx + 1) % CASE_STUDIES.length];
 
   const handleCopyLink = async () => {
     const shareUrl = `${window.location.origin}/?case=${study.id}`;
@@ -57,6 +124,9 @@ function CaseStudyDrawer({
 
   useEffect(() => {
     setTab('brief');
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
   }, [study.id]);
 
   useEffect(() => {
@@ -182,7 +252,7 @@ function CaseStudyDrawer({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
+        <div ref={bodyRef} className="flex-1 overflow-y-auto px-6 py-6 sm:px-8">
           <AnimatePresence mode="wait">
             {tab === 'brief' && (
               <motion.div
@@ -340,6 +410,41 @@ function CaseStudyDrawer({
               </motion.div>
             )}
           </AnimatePresence>
+        </div>
+
+        {/* Sticky Previous / Next dossier footer */}
+        <div className="flex items-center justify-between gap-4 border-t border-[#E4D8CE] bg-[#F3ECE5]/75 px-6 py-3.5 sm:px-8">
+          <button
+            type="button"
+            onClick={() => onSelectStudy(prevStudy)}
+            className="group flex min-w-0 items-center gap-2 text-left transition-colors hover:text-[#8C2D4A]"
+          >
+            <ArrowLeft className="h-4 w-4 shrink-0 text-[#85757C] transition-transform group-hover:-translate-x-0.5 group-hover:text-[#8C2D4A]" />
+            <div className="min-w-0">
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#85757C]">
+                Previous · {prevStudy.number}
+              </p>
+              <p className="truncate text-xs font-medium text-[#1E1619] group-hover:text-[#8C2D4A]">
+                {prevStudy.title.split('—')[0].trim()}
+              </p>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectStudy(nextStudy)}
+            className="group flex min-w-0 items-center gap-2 text-right transition-colors hover:text-[#8C2D4A]"
+          >
+            <div className="min-w-0">
+              <p className="font-mono text-[9.5px] uppercase tracking-[0.12em] text-[#85757C]">
+                Next · {nextStudy.number}
+              </p>
+              <p className="truncate text-xs font-medium text-[#1E1619] group-hover:text-[#8C2D4A]">
+                {nextStudy.title.split('—')[0].trim()}
+              </p>
+            </div>
+            <ArrowRight className="h-4 w-4 shrink-0 text-[#85757C] transition-transform group-hover:translate-x-0.5 group-hover:text-[#8C2D4A]" />
+          </button>
         </div>
       </motion.aside>
     </motion.div>
@@ -507,49 +612,53 @@ export function CaseStudies({
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.28 }}
                 onClick={() => onSelectStudy(study)}
-                className="paper-card paper-card-hover group flex h-full flex-col justify-between rounded-lg p-6 text-left"
+                className="paper-card paper-card-hover group flex h-full flex-col justify-between overflow-hidden rounded-lg text-left"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#85757C]">
-                    <span className="truncate">{study.tag}</span>
-                    <span className="flex shrink-0 items-center gap-2">
-                      {study.artifactBadge && (
-                        <span className="text-[#8C2D4A]">{study.artifactBadge}</span>
-                      )}
-                      <span>{study.number}</span>
-                    </span>
+                <CaseStudyVisualPlate study={study} />
+
+                <div className="flex flex-1 flex-col justify-between p-6">
+                  <div>
+                    <div className="flex items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.12em] text-[#85757C]">
+                      <span className="truncate">{study.tag}</span>
+                      <span className="flex shrink-0 items-center gap-2">
+                        {study.artifactBadge && (
+                          <span className="text-[#8C2D4A]">{study.artifactBadge}</span>
+                        )}
+                        <span>{study.number}</span>
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 font-serif text-[26px] leading-snug text-[#1E1619] transition-colors group-hover:text-[#8C2D4A]">
+                      {study.title}
+                    </h3>
+                    <p className="mt-2 text-[13px] leading-relaxed text-[#54474C]">
+                      {study.subtitle}
+                    </p>
                   </div>
 
-                  <h3 className="mt-4 font-serif text-[26px] leading-snug text-[#1E1619] transition-colors group-hover:text-[#8C2D4A]">
-                    {study.title}
-                  </h3>
-                  <p className="mt-2 text-[13px] leading-relaxed text-[#54474C]">
-                    {study.subtitle}
-                  </p>
-                </div>
+                  <div className="mt-6 border-t border-[#E4D8CE] pt-4">
+                    <div className="mb-4 grid grid-cols-2 gap-3">
+                      {study.metrics.slice(0, 2).map((m) => (
+                        <div key={m.label}>
+                          <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#85757C]">
+                            {m.label}
+                          </p>
+                          <p className="mt-0.5 font-serif text-xl text-[#1E1619]">
+                            {m.value}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
 
-                <div className="mt-6 border-t border-[#E4D8CE] pt-4">
-                  <div className="mb-4 grid grid-cols-2 gap-3">
-                    {study.metrics.slice(0, 2).map((m) => (
-                      <div key={m.label}>
-                        <p className="font-mono text-[9px] uppercase tracking-[0.12em] text-[#85757C]">
-                          {m.label}
-                        </p>
-                        <p className="mt-0.5 font-serif text-xl text-[#1E1619]">
-                          {m.value}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="flex items-center justify-between text-xs font-medium text-[#8C2D4A]">
-                    <span className="font-mono text-[10px] text-[#85757C]">
-                      {study.period}
-                    </span>
-                    <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5">
-                      Inspect
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </span>
+                    <div className="flex items-center justify-between text-xs font-medium text-[#8C2D4A]">
+                      <span className="font-mono text-[10px] text-[#85757C]">
+                        {study.period}
+                      </span>
+                      <span className="inline-flex items-center gap-1 transition-transform duration-200 group-hover:translate-x-0.5">
+                        Inspect
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </span>
+                    </div>
                   </div>
                 </div>
               </motion.button>
@@ -564,6 +673,7 @@ export function CaseStudies({
           <CaseStudyDrawer
             study={selectedStudy}
             onClose={() => onSelectStudy(null)}
+            onSelectStudy={(next) => onSelectStudy(next)}
             onOpenLightbox={onOpenLightbox}
             isLightboxOpen={isLightboxOpen}
           />

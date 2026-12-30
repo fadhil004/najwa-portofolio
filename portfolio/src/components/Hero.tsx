@@ -1,10 +1,9 @@
 import { motion } from 'framer-motion';
 import { track } from '@vercel/analytics';
-import { ArrowDownRight, Download, ExternalLink, FileText } from 'lucide-react';
+import { ArrowDownRight, Download, ExternalLink } from 'lucide-react';
 import { PROFILE, type LightboxItem } from '../data/portfolioData';
 
 interface HeroProps {
-  onOpenFeaturedPrd: () => void;
   onOpenLightbox: (items: LightboxItem[], index: number) => void;
 }
 
@@ -25,7 +24,7 @@ const HERO_PHOTOS: LightboxItem[] = [
   },
 ];
 
-export function Hero({ onOpenFeaturedPrd, onOpenLightbox }: HeroProps) {
+export function Hero({ onOpenLightbox }: HeroProps) {
   return (
     <section
       id="about"
@@ -55,51 +54,42 @@ export function Hero({ onOpenFeaturedPrd, onOpenLightbox }: HeroProps) {
 
           <p className="mt-6 max-w-xl text-[15px] leading-[1.78] text-[#54474C] sm:text-base">
             I graduated in Computer Science from Universitas Riau with a 3.95 GPA.
-            Today I work on Welcome Page optimization (47.6M+ page views) and
-            Rekomendit affiliate analysis (581K+ clicks), turning performance data
+            Today I work on Welcome Page optimization (XX M+ page views) and
+            Rekomendit affiliate analysis (XXX K+ clicks), turning performance data
             and business goals into structured PRDs, user flows, and Figma
             wireframes for Engineering, Data, and AI teams.
           </p>
 
-          {/* Actions */}
+          {/* Streamlined Actions */}
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <a
               href="#case-studies"
-              className="btn-claret inline-flex items-center gap-2 rounded-md px-5 py-3 text-[13px] font-medium"
+              className="btn-claret inline-flex h-[44px] items-center gap-2 rounded-md px-5 text-[13px] font-medium"
             >
               <span>Read Case Studies</span>
               <ArrowDownRight className="h-4 w-4" />
             </a>
 
-            <button
-              type="button"
-              onClick={onOpenFeaturedPrd}
-              className="btn-outline-ink inline-flex items-center gap-2 rounded-md px-5 py-3 text-[13px] font-medium"
-            >
-              <FileText className="h-4 w-4" />
-              <span>Open Featured PRD</span>
-            </button>
-
-            <div className="inline-flex items-center gap-3 px-1">
+            <div className="inline-flex items-center gap-2">
               <a
                 href={PROFILE.cvPath}
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => track('cv_view', { location: 'hero' })}
-                className="inline-flex items-center gap-1.5 py-2 text-[13px] font-medium text-[#54474C] underline decoration-[#C6A9A0] underline-offset-4 transition-colors hover:text-[#8C2D4A] hover:decoration-[#8C2D4A]"
+                className="btn-outline-ink inline-flex h-[44px] items-center gap-2 rounded-md px-5 text-[13px] font-medium"
               >
                 <ExternalLink className="h-3.5 w-3.5" />
                 <span>View CV</span>
               </a>
-              <span className="text-[#D6CBC4]" aria-hidden="true">·</span>
               <a
                 href={PROFILE.cvPath}
                 download="Najwa-Sabila-Satari-CV.pdf"
                 onClick={() => track('cv_download', { location: 'hero' })}
-                className="inline-flex items-center gap-1.5 py-2 text-[13px] font-medium text-[#54474C] underline decoration-[#C6A9A0] underline-offset-4 transition-colors hover:text-[#8C2D4A] hover:decoration-[#8C2D4A]"
+                aria-label="Download CV PDF"
+                title="Download CV PDF"
+                className="btn-outline-ink inline-flex h-[44px] w-[44px] items-center justify-center rounded-md"
               >
-                <Download className="h-3.5 w-3.5" />
-                <span>Download</span>
+                <Download className="h-4 w-4" />
               </a>
             </div>
           </div>

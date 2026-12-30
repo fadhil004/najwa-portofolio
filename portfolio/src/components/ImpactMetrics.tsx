@@ -61,12 +61,16 @@ function MetricCell({ metric }: { metric: ImpactMetric }) {
   return (
     <div ref={ref} className="py-7 sm:px-6 lg:py-9 lg:first:pl-0 lg:last:pr-0">
       <p className="font-serif text-[44px] leading-none font-normal tracking-tight text-[#1E1619] sm:text-5xl">
-        <AnimatedNumber
-          target={metric.value}
-          decimals={metric.decimals}
-          suffix={metric.suffix}
-          active={inView}
-        />
+        {metric.displayValue ? (
+          <span>{metric.displayValue}</span>
+        ) : (
+          <AnimatedNumber
+            target={metric.value}
+            decimals={metric.decimals}
+            suffix={metric.suffix}
+            active={inView}
+          />
+        )}
       </p>
       <p className="mt-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#8C2D4A]">
         {metric.label}

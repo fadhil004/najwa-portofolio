@@ -177,7 +177,7 @@ function ChannelLensWidget() {
   const data = {
     distribution: {
       title: 'Traffic Distribution',
-      subtitle: 'Mapping where 581K+ affiliate clicks (Jan–Oct 2026) enter Rekomendit',
+      subtitle: 'Mapping where XXX K+ affiliate clicks (Jan–Oct 2026) enter Rekomendit',
       items: [
         { label: 'Detikcom Core Channels', note: 'Primary editorial discovery & internal referral surface', score: 90 },
         { label: 'Partner Media Channels', note: 'Secondary cross-media traffic amplification', score: 68 },
@@ -215,7 +215,7 @@ function ChannelLensWidget() {
             Channel Evaluation Framework
           </h4>
           <p className="mt-0.5 text-xs text-[#54474C]">
-            Switch lenses to inspect how the 581K+ click audit was structured.
+            Switch lenses to inspect how the XXX K+ click audit was structured.
           </p>
         </div>
         <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[#2E5D50]">

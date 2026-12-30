@@ -25,6 +25,7 @@ export interface ImpactMetric {
   value: number;
   suffix: string;
   decimals?: number;
+  displayValue?: string;
   label: string;
   context: string;
   accent: 'berry' | 'sage' | 'iris' | 'gold';
@@ -167,19 +168,20 @@ export const PROFILE: ProfileData = {
 export const IMPACT_METRICS: ImpactMetric[] = [
   {
     id: 'welcome-pv',
-    value: 47.6,
-    suffix: 'M+',
-    decimals: 1,
+    value: 0,
+    suffix: '',
+    displayValue: 'XX M+',
     label: 'Page Views Analyzed',
-    context: 'Detikcom Welcome Page across 4.7M+ active users (Jul–Oct 2026)',
+    context: 'Detikcom Welcome Page across X M+ active users (Jul–Oct 2026) · NDA redacted',
     accent: 'berry',
   },
   {
     id: 'rekomendit-clicks',
-    value: 581,
-    suffix: 'K+',
+    value: 0,
+    suffix: '',
+    displayValue: 'XXX K+',
     label: 'Affiliate Clicks Evaluated',
-    context: 'Rekomendit multi-channel performance audit (Jan–Oct 2026)',
+    context: 'Rekomendit multi-channel performance audit (Jan–Oct 2026) · NDA redacted',
     accent: 'sage',
   },
   {
@@ -207,14 +209,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'Product Growth',
     tag: 'PRD & Strategy · Detikcom',
     title: 'Welcome Page — 2027 Product Optimization',
-    subtitle: 'Translating 47.6M+ page views into CTR-led content prioritization & personalization',
+    subtitle: 'Translating XX M+ page views into CTR-led content prioritization & personalization',
     org: 'Maganghub Kemnaker Batch 2 (Detikcom)',
     period: 'Jul – Oct 2026 · 2027 Roadmap',
     role: 'Associate Product Manager',
     accent: 'berry',
     metrics: [
-      { label: 'Page Views', value: '47.6M+' },
-      { label: 'Active Users', value: '4.7M+' },
+      { label: 'Page Views', value: 'XX M+' },
+      { label: 'Active Users', value: 'X M+' },
       { label: 'Horizon', value: '2027 Plan' },
     ],
     summary:
@@ -222,7 +224,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge:
       'With millions of monthly visits spanning diverse editorial channels, high-performing stories competed with lower-relevance modules for prime screen real estate—creating friction in discovery and navigation across user segments.',
     approach: [
-      'Audited Welcome Page performance across 47.6M+ page views and 4.7M+ active users (Jul–Oct 2026), slicing channel-level CTR and engagement patterns.',
+      'Audited Welcome Page performance across XX M+ page views and X M+ active users (Jul–Oct 2026), slicing channel-level CTR and engagement patterns.',
       'Mapped visibility drop-offs and navigation friction points into prioritized product opportunities anchored in measurable business value.',
       'Authored Product Requirement Documents (PRDs), user flows, and Figma wireframes defining enhancement specs for Engineering, Data, and AI squads.',
     ],
@@ -246,13 +248,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     category: 'Product Growth',
     tag: 'Performance Analytics · Media',
     title: 'Rekomendit — Multi-Channel Affiliate Analysis',
-    subtitle: 'Decoding traffic distribution & channel performance across 581K+ affiliate clicks',
+    subtitle: 'Decoding traffic distribution & channel performance across XXX K+ affiliate clicks',
     org: 'Maganghub Kemnaker Batch 2 (Detikcom)',
     period: 'Jan – Oct 2026',
     role: 'Associate Product Manager',
     accent: 'sage',
     metrics: [
-      { label: 'Affiliate Clicks', value: '581K+' },
+      { label: 'Affiliate Clicks', value: 'XXX K+' },
       { label: 'Audit Window', value: '10 Months' },
       { label: 'Scope', value: 'Multi-Channel' },
     ],
@@ -261,7 +263,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     challenge:
       'Affiliate traffic originated from a fragmented mix of Detikcom placements and partner media channels, requiring a structured lens to pinpoint where intent was strongest and where product discovery could be sharpened.',
     approach: [
-      'Consolidated 10 months of click performance (Jan–Oct 2026, totaling 581K+ affiliate clicks) across Detikcom and external media touchpoints.',
+      'Consolidated 10 months of click performance (Jan–Oct 2026, totaling XXX K+ affiliate clicks) across Detikcom and external media touchpoints.',
       'Benchmarked traffic distribution patterns alongside channel-level performance to isolate under-leveraged surfaces.',
       'Converted analytical takeaways into actionable product recommendations, user flows, and stakeholder-ready documentation.',
     ],
@@ -272,7 +274,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Executive Stakeholder Summary',
     ],
     outcomes: [
-      'Gave product stakeholders clear visibility into how 581K+ affiliate clicks distributed across media channels.',
+      'Gave product stakeholders clear visibility into how XXX K+ affiliate clicks distributed across media channels.',
       'Identified targeted optimization levers for placement relevance and click efficiency.',
       'Supported continuous data-informed decision making across digital product initiatives.',
     ],
@@ -429,12 +431,12 @@ export const WORK_EXPERIENCE: TimelineEntry[] = [
     organization: 'Maganghub Kemnaker Batch 2 (Detikcom)',
     role: 'Associate Product Manager',
     period: 'Sept 2026 – Present',
-    badge: '47.6M+ PV · 581K+ Clicks',
+    badge: 'XX M+ PV · XXX K+ Clicks',
     location: 'Jakarta, Indonesia',
     accent: 'berry',
     highlights: [
-      "Evaluated Rekomendit's performance across Detikcom and other media channels, within 581K+ affiliate clicks (Jan–Oct 2026) to identify traffic distribution, channel performance, and product optimization opportunities.",
-      'Analyzed Welcome Page performance across 47.6M+ page views and 4.7M+ active users (Jul–Oct 2026), evaluating channel-level CTR and user engagement to identify content visibility and navigation improvements.',
+      "Evaluated Rekomendit's performance across Detikcom and other media channels, within XXX K+ affiliate clicks (Jan–Oct 2026) to identify traffic distribution, channel performance, and product optimization opportunities.",
+      'Analyzed Welcome Page performance across XX M+ page views and X M+ active users (Jul–Oct 2026), evaluating channel-level CTR and user engagement to identify content visibility and navigation improvements.',
       'Developed 2027 product optimization recommendations for Welcome Page, covering CTR-based content prioritization, personalized recommendations, and improved content distribution.',
       'Translated business requirements into Product Requirement Documents (PRDs), user flows, and Figma wireframes, collaborating with Engineering, Data, and AI teams to define product enhancements.',
     ],

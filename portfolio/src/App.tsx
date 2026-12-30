@@ -60,10 +60,6 @@ export default function App() {
     window.history.pushState({}, '', `${url.pathname}${url.search}${url.hash}`);
   }, []);
 
-  const handleOpenFeaturedPrd = () => {
-    handleSelectStudy(CASE_STUDIES[0]);
-  };
-
   const handleOpenLightbox = (items: LightboxItem[], index: number) => {
     setLightbox({ items, index });
   };
@@ -72,10 +68,7 @@ export default function App() {
     <div className="min-h-screen bg-[#FAF6F2] text-[#1E1619]">
       <Navbar />
       <main>
-        <Hero
-          onOpenFeaturedPrd={handleOpenFeaturedPrd}
-          onOpenLightbox={handleOpenLightbox}
-        />
+        <Hero onOpenLightbox={handleOpenLightbox} />
         <ImpactMetrics />
         <CaseStudies
           selectedStudy={selectedStudy}
